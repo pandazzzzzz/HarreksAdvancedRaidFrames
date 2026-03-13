@@ -9,6 +9,11 @@ local Options = HARFDB.options
 
 --Controls visibility on buff icons, takes how many buffs are to be shown and the element list of the frame to be modified
 function Core.ToggleBuffIcons(amount, _, elements)
+    -- If current spec has custom indicators, force hide default buff icons
+    if Data.playerSpec and SavedIndicators[Data.playerSpec] and #SavedIndicators[Data.playerSpec] > 0 then
+        amount = 0
+    end
+
     for i = 1, 6 do
         if i <= amount then
             Util.ToggleTransparency(elements.buffs[i], true)
