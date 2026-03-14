@@ -211,3 +211,15 @@ function Core.ModifySettings(modifiedSettingFunction, newValue)
         end
     end
 end
+-- Refreshes buff icon visibility based on current spec indicators
+-- Called after spec change, adding indicator, or deleting indicator
+function Core.RefreshBuffIconVisibility()
+    if not Data.playerSpec then return end
+
+    local hasIndicators = SavedIndicators[Data.playerSpec] and #SavedIndicators[Data.playerSpec] > 0
+    local amount = hasIndicators and 0 or Options.buffIcons
+
+    for unit, elements in pairs(Data.unitList) do
+        Core.ToggleBuffIcons(amount, unit, elements)
+    end
+end

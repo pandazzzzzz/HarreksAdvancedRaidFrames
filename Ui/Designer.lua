@@ -123,6 +123,10 @@ function Ui.GetDesignerFrame()
                     SavedIndicators[Options.editingSpec] = {}
                 end
                 table.insert(SavedIndicators[Options.editingSpec], Util.GetDefaultSettingsForIndicator(Data.selectedType))
+                --Refresh buff icon visibility since we added an indicator (only if editing current spec)
+                if Options.editingSpec == Data.playerSpec then
+                    Core.RefreshBuffIconVisibility()
+                end
                 --Refresh the display
                 designer.RefreshScrollBox()
                 designer:RefreshPreview()
@@ -222,3 +226,6 @@ function Ui.GetDesignerFrame()
     end
     return Ui.DesignerFrame
 end
+
+
+

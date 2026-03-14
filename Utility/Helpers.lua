@@ -169,6 +169,7 @@ function Util.HandlePlayerSpecializationChanged()
     Util.UpdatePlayerSpec()
     if previousSpec ~= Data.playerSpec then
         Util.MapOutUnits()
+        Core.RefreshBuffIconVisibility()
         local designer = Ui.GetDesignerFrame()
         designer.RefreshPreview()
     end

@@ -142,6 +142,10 @@ Ui.ContainerFramePool = CreateFramePool('Frame', nil, 'InsetFrameTemplate3',
             if spec and index then
                 table.remove(SavedIndicators[spec], index)
             end
+            --Refresh buff icon visibility since we removed an indicator (only if deleting current spec's indicator)
+            if spec == Data.playerSpec then
+                Core.RefreshBuffIconVisibility()
+            end
             local designer = Ui.GetDesignerFrame()
             designer:RefreshScrollBox()
             designer:RefreshPreview()
