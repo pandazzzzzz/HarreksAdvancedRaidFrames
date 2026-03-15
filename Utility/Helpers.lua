@@ -16,9 +16,9 @@ function Util.GetAuraSignatures(spec)
         local signatures = {}
         local specData = Data.specInfo[spec]
         if specData and specData.auras then
-            for _, auraData in pairs(specData.auras) do
+            for spellID, auraData in pairs(specData.auras) do
                 if auraData.secret then
-                    signatures[auraData.signature] = auraData.name
+                    signatures[auraData.signature] = spellID
                 end
             end
         end

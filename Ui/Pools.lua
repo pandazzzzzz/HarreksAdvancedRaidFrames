@@ -41,7 +41,9 @@ Ui.ContainerFramePool = CreateFramePool('Frame', nil, 'InsetFrameTemplate3',
                     if texture then
                         text = text .. '|T' .. texture .. ':16|t '
                     end
-                    text = text .. spell
+                    --Display localized spell name
+                    local localizedName = GetSpellInfo(spell) or tostring(spell)
+                    text = text .. localizedName
                 end
                 self.text:SetText(text)
             end
@@ -222,14 +224,15 @@ Ui.SpellSelectorFramePool = CreateFramePool('DropdownButton', nil, "WowStyle1Dro
         frame:SetupMenu(function(owner, root)
             root:CreateTitle('Pick Aura To Track')
             if frame.spec then
-                for _, spellData in pairs(Data.specInfo[frame.spec].auras) do
-                    if not frame.selectedOption then frame.selectedOption = spellData.name end
+                for spellID, spellData in pairs(Data.specInfo[frame.spec].auras) do
+                    if not frame.selectedOption then frame.selectedOption = spellID end
                     if not spellData.hide then
+                        local localizedName = GetSpellInfo(spellID) or spellData.name
                         root:CreateRadio(
-                            spellData.name,
-                            function() return frame.selectedOption and frame.selectedOption == spellData.name end,
+                            localizedName,
+                            function() return frame.selectedOption and frame.selectedOption == spellID end,
                             function()
-                                frame.selectedOption = spellData.name
+                                frame.selectedOption = spellID
                                 local parent = frame:GetParent()
                                 if parent then
                                     parent:UpdateOptionsData()
@@ -418,8 +421,8 @@ Ui.IndicatorOverlayPool = CreateFramePool('Frame', UIParent, nil,
         end
         frame.UpdateIndicators = function(self, updatedAuras)
             for _, element in ipairs(self.elements) do
-                for buffName, auraInfo in pairs(updatedAuras) do
-                    if element.spell == buffName then
+                for spellID, auraInfo in pairs(updatedAuras) do
+                    if element.spell == spellID then
                         element:UpdateIndicator(auraInfo)
                         break
                     end

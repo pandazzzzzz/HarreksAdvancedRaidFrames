@@ -9,8 +9,8 @@ local Options = HARFDB.options
 
 function Util.GetFirstSpellForSpec(spec)
     if spec and Data.specInfo[spec] and Data.specInfo[spec].auras then
-        for _, spellData in pairs(Data.specInfo[spec].auras) do
-            return spellData.name
+        for spellID, _ in pairs(Data.specInfo[spec].auras) do
+            return spellID
         end
     end
 end
@@ -225,6 +225,8 @@ function Util.DisplayEncodingPopup(type, content)
                 button2 = CLOSE,
                 OnAccept = function(_, data)
                     SavedIndicators[data.spec] = data.indicators
+                    --Migrate any old string-based spell names to spellIDs
+                    Util.MigrateSpellNamesToSpellIDs()
                     local designer = Ui.GetDesignerFrame()
                     designer.RefreshScrollBox()
                     designer.RefreshPreview()
@@ -274,10 +276,36 @@ end
 function Util.ResetUnitAuraData(unit)
     if Data.playerSpec then
         local emptyAuraData = {}
-        for _, auraData in pairs(Data.specInfo[Data.playerSpec].auras) do
-            emptyAuraData[auraData.name] = { active = false }
+        for spellID, _ in pairs(Data.specInfo[Data.playerSpec].auras) do
+            emptyAuraData[spellID] = { active = false }
         end
         Util.UpdateIndicatorsForUnit(unit, emptyAuraData)
+    end
+end
+
+--Migrate old spell name strings to spellIDs in saved data
+function Util.MigrateSpellNamesToSpellIDs()
+    if not SavedIndicators or type(SavedIndicators) ~= 'table' then
+        return
+    end
+
+    if not next(Data.nameToSpellID) then
+        Data.BuildNameToSpellIDLookup()
+    end
+
+    for _, indicators in pairs(SavedIndicators) do
+        if type(indicators) == 'table' then
+            for _, indicatorData in ipairs(indicators) do
+                if type(indicatorData) == 'table' and indicatorData.Spell then
+                    if type(indicatorData.Spell) == 'string' then
+                        local spellID = Data.nameToSpellID[indicatorData.Spell]
+                        if spellID then
+                            indicatorData.Spell = spellID
+                        end
+                    end
+                end
+            end
+        end
     end
 end
 

@@ -215,3 +215,20 @@ Data.specMap = {
     EVOKER_3 = 'AugmentationEvoker',
     MONK_2 = 'MistweaverMonk'
 }
+
+--Reverse lookup table for spell name to spellID (used for migrating old saved data)
+Data.nameToSpellID = {}
+
+--Build reverse lookup table from spell names to spellIDs
+function Data.BuildNameToSpellIDLookup()
+    wipe(Data.nameToSpellID)
+    for _, specData in pairs(Data.specInfo) do
+        if specData.auras then
+            for spellID, auraData in pairs(specData.auras) do
+                if auraData.name then
+                    Data.nameToSpellID[auraData.name] = spellID
+                end
+            end
+        end
+    end
+end

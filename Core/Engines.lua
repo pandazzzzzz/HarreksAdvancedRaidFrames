@@ -9,11 +9,11 @@ local Options = HARFDB.options
 
 --Try to match an aura with a buff name, some are non-secret others we need to check deeper
 function Core.MatchAuraInfo(unit, aura)
-    --If aura is not secret, return the internal name
+    --If aura is not secret, return the spellID
     local specInfo = Data.specInfo[Data.playerSpec]
     if canaccesstable(aura) and not issecretvalue(aura.spellId) then
         if specInfo.auras[aura.spellId] then
-            return specInfo.auras[aura.spellId].name
+            return aura.spellId
         end
     end
 
@@ -90,7 +90,7 @@ function Core.UpdateAuraStatus(unit, updateInfo)
         --Hit a refresh of the indicators if at least one aura has changed
         if next(updatedAuras) then
             local updatedAuraData = {}
-            for buffName, instanceId in pairs(updatedAuras) do
+            for spellID, instanceId in pairs(updatedAuras) do
                 local aura = {}
                 if currentUnitAuras[instanceId] then
                     aura.active = true
@@ -99,7 +99,7 @@ function Core.UpdateAuraStatus(unit, updateInfo)
                 else
                     aura.active = false
                 end
-                updatedAuraData[buffName] = aura
+                updatedAuraData[spellID] = aura
             end
             Util.UpdateIndicatorsForUnit(unit, updatedAuraData)
         end

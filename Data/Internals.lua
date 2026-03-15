@@ -18,64 +18,65 @@ Data.state = {
 }
 
 --These are the texture ids to show the icons on the designer
+--Keys are spellIDs for localization compatibility
 Data.textures = {
-    --Pres
-    Echo = 4622456,
-    Reversion = 4630467,
-    EchoReversion = 4630469,
-    DreamBreath = 4622454,
-    EchoDreamBreath = 7439198,
-    TimeDilation = 4622478,
-    Rewind = 4622474,
-    DreamFlight = 4622455,
-    Lifebind = 4630453,
-    VerdantEmbrace = 4622471,
-    --Aug
-    Prescience = 5199639,
-    ShiftingSands = 5199633,
-    InfernosBlessing = 5199632,
-    EbonMight = 5061347,
-    SensePower = 132160,
-    SymbioticBloom = 4554354,
-    BlisteringScales = 5199621,
-    --Priest
-    PowerWordShield = 135940,
-    Atonement = 458720,
-    PainSuppression = 135936,
-    VoidShield = 7514191,
-    Renew = 135953,
-    EchoOfLight = 237537,
-    GuardianSpirit = 237542,
-    PrayerOfMending = 135944,
-    PowerInfusion = 135939,
-    --Mw
-    RenewingMist = 627487,
-    EnvelopingMist = 775461,
-    SoothingMist = 606550,
-    LifeCocoon = 627485,
-    AspectOfHarmony = 5927638,
-    StrengthOfTheBlackOx = 615340,
-    --rDruid
-    Rejuvenation = 136081,
-    Regrowth = 136085,
-    Lifebloom = 134206,
-    Germination = 1033478,
-    WildGrowth = 236153,
-    IronBark = 572025,
-    --rSham
-    Riptide = 252995,
-    EarthShield = 136089,
-    --hPal
-    BeaconOfFaith = 1030095,
-    EternalFlame = 135433,
-    BeaconOfLight = 236247,
-    BlessingOfProtection = 135964,
-    HolyBulwark = 5927636,
-    SacredWeapon = 5927637,
-    HolyArmaments = 5927637,
-    BlessingOfSacrifice = 135966,
-    BeaconOfVirtue = 1030094,
-    BeaconOfTheSavior = 7514188
+    --Preservation Evoker
+    [364343] = 4622456,    -- Echo
+    [366155] = 4630467,    -- Reversion
+    [367364] = 4630469,    -- EchoReversion
+    [355941] = 4622454,    -- DreamBreath
+    [376788] = 7439198,    -- EchoDreamBreath
+    [357170] = 4622478,    -- TimeDilation
+    [363534] = 4622474,    -- Rewind
+    [363502] = 4622455,    -- DreamFlight
+    [373267] = 4630453,    -- Lifebind
+    [409895] = 4622471,    -- VerdantEmbrace
+    --Augmentation Evoker
+    [410089] = 5199639,    -- Prescience
+    [413984] = 5199633,    -- ShiftingSands
+    [410263] = 5199632,    -- InfernosBlessing
+    [395152] = 5061347,    -- EbonMight
+    [0] = 132160,          -- SensePower (placeholder)
+    [410686] = 4554354,    -- SymbioticBloom
+    [360827] = 5199621,    -- BlisteringScales
+    --Discipline Priest
+    [17] = 135940,         -- PowerWordShield
+    [194384] = 458720,     -- Atonement
+    [33206] = 135936,      -- PainSuppression
+    [1253593] = 7514191,   -- VoidShield
+    [41635] = 135944,      -- PrayerOfMending
+    [10060] = 135939,      -- PowerInfusion
+    --Holy Priest
+    [139] = 135953,        -- Renew
+    [77489] = 237537,      -- EchoOfLight
+    [47788] = 237542,      -- GuardianSpirit
+    --Mistweaver Monk
+    [119611] = 627487,     -- RenewingMist
+    [124682] = 775461,     -- EnvelopingMist
+    [115175] = 606550,     -- SoothingMist
+    [116849] = 627485,     -- LifeCocoon
+    [450769] = 5927638,    -- AspectOfHarmony
+    [443113] = 615340,     -- StrengthOfTheBlackOx
+    --Restoration Druid
+    [774] = 136081,        -- Rejuvenation
+    [8936] = 136085,       -- Regrowth
+    [33763] = 134206,      -- Lifebloom
+    [155777] = 1033478,    -- Germination
+    [48438] = 236153,      -- WildGrowth
+    [102342] = 572025,     -- IronBark
+    --Restoration Shaman
+    [61295] = 252995,      -- Riptide
+    [974] = 136089,        -- EarthShield
+    --Holy Paladin
+    [156910] = 1030095,    -- BeaconOfFaith
+    [156322] = 135433,     -- EternalFlame
+    [53563] = 236247,      -- BeaconOfLight
+    [1022] = 135964,       -- BlessingOfProtection
+    [432496] = 5927636,    -- HolyBulwark
+    [432502] = 5927637,    -- SacredWeapon / HolyArmaments
+    [6940] = 135966,       -- BlessingOfSacrifice
+    [200025] = 1030094,    -- BeaconOfVirtue
+    [1244893] = 7514188    -- BeaconOfTheSavior
 }
 
 --This has all the data for the indicators the addon supports

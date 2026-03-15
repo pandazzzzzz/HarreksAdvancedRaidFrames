@@ -1,4 +1,7 @@
 local _, NS = ...
+--Build reverse lookup table and migrate old spell names to spellIDs
+NS.Data.BuildNameToSpellIDLookup()
+NS.Util.MigrateSpellNamesToSpellIDs()
 NS.Util.NormalizeSavedIndicators()
 NS.Core.InstallTrackers()
 
